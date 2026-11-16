@@ -13,3 +13,10 @@
     height: auto;
     border-radius: 20px;
 }
+
+.highlights-heading { margin-top: 48px; }
+.video-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 36px; }
+.video-highlight { min-width: 0; }
+.video-highlight h3 { font-size: 1.3rem; line-height: 1.25; }
+.video-highlight > a { color: var(--accent); text-decoration: underline; }
+@media (max-width: 860px) { .video-highlights { grid-template-columns: 1fr; gap: 36px; } }
