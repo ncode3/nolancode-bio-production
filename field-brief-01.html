@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+    <title>What can a faster GPU tell us about a robot? | AARI field brief 01 | Nolan S. Code</title>
+    <meta name="author" content="Nolan S. Code">
+    <meta name="description" content="At Morehouse College, AARI students measured digit prediction speed on three GPUs. Read the benchmark and download a paired test plan for robot stopping accuracy.">
+    <link rel="canonical" href="https://nolancode.bio/field-brief-01.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What can a faster GPU tell us about a robot?">
+    <meta property="og:description" content="AARI field brief 01 by Nolan S. Code. Three GPUs, one benchmark and a proposed test for robot stopping accuracy.">
+    <meta property="og:url" content="https://nolancode.bio/field-brief-01.html">
+    <meta property="og:image" content="https://nolancode.bio/images/tag-shift-ai-2026-39.jpg">
+    <meta property="og:image:alt" content="Nolan S. Code speaking at TAG //SHIFT. Photo by RMOPhotography for TAG.">
+    <link rel="stylesheet" href="styles/site.css">
+    <link rel="stylesheet" href="styles/field-brief.css">
+</head>
+<body class="paper-page">
+    <a class="skip-link" href="#main">Skip to the brief</a>
+    <header class="paper-mast">
+        <div class="shell header-inner">
+            <a class="brand" href="/"><span class="brand-mark">N</span><strong>Nolan S. Code</strong></a>
+            <a class="reel-file" href="/#business-case">Watch 70 seconds</a>
+        </div>
+    </header>
+    <main id="main" class="shell">
+        <article class="paper" itemscope itemtype="https://schema.org/Report">
+            <header>
+                <p class="panel-label">Atlanta AI &amp; Robotics Initiative &nbsp; / &nbsp; Field brief 01</p>
+                <h1 itemprop="headline">What can a faster GPU tell us about a robot?</h1>
+                <p class="byline"><span itemprop="author">Nolan S. Code</span> · <time itemprop="datePublished" datetime="2026-12-19">December 19, 2026</time></p>
+                <p class="paper-lead" itemprop="description">The T4 processed about 9.5 times as many handwritten digits per second as the Jetson Nano. Would a robot stop closer to its target? We need a different test to find out.</p>
+                <a class="button button-primary" itemprop="associatedMedia" href="research/aari-physical-ai-field-brief-01.pdf">Open the brief and fillable log (PDF)</a>
+            </header>
+            <div itemprop="articleBody">
+                <section aria-labelledby="measured">
+                    <p class="panel-label">Measured · Morehouse College · November 23, 2026</p>
+                    <h2 id="measured">How fast could each GPU read a digit?</h2>
+                    <p>Students ran the same model and script on three platforms. They used ten images of handwritten digits and repeated each image 300 times. After 100 warm-up predictions, each platform completed three timed runs of 1,000 predictions.</p>
+                    <table>
+                        <caption>Median of three runs, in sequential predictions per second</caption>
+                        <thead><tr><th scope="col">Platform</th><th scope="col">Predictions per second</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Jetson Nano 2GB</th><td>1,515</td></tr>
+                            <tr><th scope="row">T4 on AWS</th><td>14,435</td></tr>
+                            <tr><th scope="row">L4 on AWS</th><td>15,671</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Repeating the same images tells us how quickly the system processes a familiar task. It tells us little about accuracy on unfamiliar digits. A robot also needs to estimate distance, send a command and brake in time.</p>
+                    <aside><h3>What fixed the Nano?</h3><p>On November 18, it froze at startup. Four days later, it recognized a handwritten 7. The team changed both the memory card and the setup method. To identify the fix, students would need to change one thing at a time.</p></aside>
+                </section>
+                <section aria-labelledby="proposal">
+                    <p class="panel-label">Proposed pilot · No stopping results yet</p>
+                    <h2 id="proposal">Does LiDAR help a robot stop closer to its target?</h2>
+                    <p>Keep the computer fixed. Compare the same MBot using its camera alone and using its camera plus LiDAR. Keep both sensors mounted throughout.</p>
+                    <ol>
+                        <li><strong>Set the rules.</strong> Mark the start, target and reference point on the chassis. Choose the approach speed, stopping tolerance and time limit before testing. Check the sensors, stop control and supervised route.</li>
+                        <li><strong>Run 20 pairs.</strong> Alternate which mode goes first. Use the same route, lighting, load, code and controller settings. Reset the robot after every attempt.</li>
+                        <li><strong>Record every run.</strong> Measure signed distance from the target. Count success only for an unassisted stop within the time limit and tolerance. Include misses, timeouts and interventions in the denominator.</li>
+                        <li><strong>Compare the modes.</strong> Report each success rate, the percentage-point difference and how often only one mode succeeded. For unassisted stops, report the median absolute error and sample size. Include the added cost of LiDAR.</li>
+                        <li><strong>Repeat on fresh runs.</strong> Keep the original log. Record any change, repeat the test and report uncertainty. Twenty pairs make this an exploratory pilot.</li>
+                    </ol>
+                    <p><a class="reel-file" href="research/aari-physical-ai-field-brief-01.pdf" download>Download the three-page brief and blank trial log</a></p>
+                    <p class="section-note">Save a copy before entering observations on page 3. Use run IDs and keep personal details off the sheet.</p>
+                </section>
+            </div>
+            <footer>
+                <p class="section-note">Source · AARI and Morehouse College, <cite>Five Nanos and a Math Lab</cite>, phase 1 report, p. 5, and the November 18–22 setup log.</p>
+                <p><a class="reel-file" href="/#business-case">Watch Nolan explain the business case for a robot</a> · <a class="reel-file" href="/#book">Book Nolan</a></p>
+            </footer>
+        </article>
+    </main>
+</body>
+</html>
