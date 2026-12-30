@@ -177,9 +177,9 @@ if (bookingForm && formStatus) {
 
             bookingForm.reset();
             if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
-            setFormStatus("Thanks. Your request was submitted.", "success");
+            setFormStatus("Thanks for your inquiry. No date or call has been reserved.", "success");
         } catch (_error) {
-            setFormError("Your request could not be submitted. Please email nolan@atlanta-robotics.org or schedule a call above.");
+            setFormError("Your request could not be submitted. Please email nolan@atlanta-robotics.org.");
         } finally {
             isSubmitting = false;
             if (submitButton) submitButton.disabled = false;

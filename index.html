@@ -240,12 +240,12 @@
         </section>
         <section id="book" class="section section-booking" aria-labelledby="book-heading">
             <div class="shell booking-grid">
-                <div><p class="section-kicker">Book Nolan</p><h2 id="book-heading">Tell me about your event.</h2><p class="section-intro">Start with a short note or a conversation. We’ll discuss the audience, the right talk, and availability together.</p>
-                    <p><strong>Speaking from $5,000.</strong> Final scope and travel are discussed on a call.</p>
-                    <div class="hero-actions"><a class="button button-primary" href="https://calendly.com/nolan-atlanta-robotics/30min" target="_blank" rel="noopener noreferrer">Schedule a 30-minute call</a></div>
+                <div><p class="section-kicker">Book Nolan</p><h2 id="book-heading">Tell me about your event.</h2><p class="section-intro">Tell me who will be in the room, when you’re meeting and what you want your audience to take away. I’ll follow up by email.</p>
+                    <p><strong>Speaking from $5,000.</strong> Fees depend on the scope of the event and travel.</p>
                     <p class="contact-email"><a href="mailto:nolan@atlanta-robotics.org">nolan@atlanta-robotics.org</a></p>
                     <p class="section-note">Based in Atlanta. Available for in-person and virtual events.</p>
                     <p class="section-note">Recording and reuse are discussed at contracting. Technical and travel details follow once we agree on fit.</p>
+                    <p id="advisory"><strong>One-on-one AI advisory</strong> · $500 for 30 minutes. Full payment is required to confirm a call.</p>
                 </div>
                 <form id="booking-form" class="booking-form" action="/api/submit-booking" method="post">
                     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
@@ -255,8 +255,8 @@
                     <label><span>Event date (if known)</span><input type="date" name="eventDate"></label>
                     <label><span>Message</span><textarea name="message" rows="5" maxlength="2000" placeholder="What are you planning, and what would you like your audience to take away?" required></textarea></label>
                     <div class="turnstile-wrap"><div id="turnstile-widget"></div></div>
-                    <button type="submit" class="button button-primary">Send booking inquiry</button>
-                    <p class="form-note">Your details are used to respond to your inquiry. <a href="privacy.html">Privacy</a></p>
+                    <button type="submit" class="button button-primary">Send event inquiry</button>
+                    <p class="form-note">This inquiry does not reserve a date or a call. <a href="privacy.html">Privacy</a></p>
                     <noscript><p>Please <a href="mailto:nolan@atlanta-robotics.org">email Nolan</a> to inquire about booking.</p></noscript>
                     <p id="form-status" class="form-status" aria-live="polite"></p>
                 </form>
@@ -265,6 +265,6 @@
     </main>
     <footer class="site-footer"><div class="shell footer-inner"><div><p class="footer-title">Nolan S. Code</p><p class="footer-copy">Physical AI. Infrastructure. Workforce.</p></div><div class="footer-links"><a href="speaker-kit.html">Speaker One-Sheet</a><a href="media-kit.html">Press</a><a href="https://atlanta-robotics.org/partners.html">Partner with AARI</a><a href="privacy.html">Privacy</a></div></div></footer>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-    <script src="scripts/site.js"></script>
+    <script src="scripts/site.js?v=paid-advisory"></script>
 </body>
 </html>
